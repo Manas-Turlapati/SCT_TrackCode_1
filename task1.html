@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Navbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff;
+      color: #2c2c2a;
+    }
+
+    /* ── SCROLL PROGRESS BAR ── */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: #D85A30;
+      border-radius: 0 2px 2px 0;
+      z-index: 1000;
+      transition: width 0.05s linear;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      height: 64px;
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease, height 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: #fff;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+      height: 52px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #2c2c2a;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: #D85A30; }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2px;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #888780;
+      text-decoration: none;
+      border-radius: 6px;
+      position: relative;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.01em;
+    }
+
+    /* animated underline */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 14px;
+      right: 14px;
+      height: 1.5px;
+      background: #D85A30;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover {
+      color: #2c2c2a;
+      background: #f5f4f2;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links a.active {
+      color: #2c2c2a;
+      font-weight: 500;
+    }
+
+    .nav-cta {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: 0.5px solid rgba(0,0,0,0.2);
+      color: #2c2c2a;
+      background: transparent;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: #f5f4f2;
+      border-color: rgba(0,0,0,0.35);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta:active { transform: translateY(0); }
+
+    /* ── SECTIONS ── */
+    section {
+      min-height: 100vh;
+      padding: 120px 2.5rem 3rem;
+    }
+
+    #home {
+      background: linear-gradient(160deg, #FAECE7 0%, #FBEAF0 50%, #E6F1FB 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 140px;
+    }
+
+    #home h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 72px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      color: #2c2c2a;
+      margin-bottom: 1rem;
+    }
+
+    #home p {
+      font-size: 16px;
+      color: #888780;
+      max-width: 420px;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #D85A30;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint i {
+      font-size: 14px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: #FAECE7;
+      color: #993C1D;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      color: #2c2c2a;
+    }
+
+    section > p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #888780;
+      max-width: 520px;
+    }
+
+    /* ── WORK CARDS ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: #f5f4f2;
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 0.5px solid rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+    }
+
+    .card-icon {
+      font-size: 22px;
+      color: #D85A30;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #2c2c2a;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #888780;
+      line-height: 1.55;
+    }
+
+    #work  { background: #fff; }
+    #about { background: #fafaf8; }
+    #contact { background: #fff; }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <nav id="mainNav">
+    <a href="#home" class="nav-logo">Port<span>.</span>folio</a>
+    <ul class="nav-links">
+      <li><a href="#home"    class="active" data-section="home">Home</a></li>
+      <li><a href="#work"    data-section="work">Work</a></li>
+      <li><a href="#about"   data-section="about">About</a></li>
+      <li><a href="#contact" data-section="contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta">Get in touch</button>
+  </nav>
+
+  <section id="home">
+    <h1>Creative<br>Developer.</h1>
+    <p>Building fast, beautiful, and accessible web experiences that people love to use.</p>
+    <span class="scroll-hint">
+      <i class="ti ti-arrow-down"></i>
+      Scroll down
+    </span>
+  </section>
+
+  <section id="work">
+    <span class="badge">Work</span>
+    <h2>Selected projects</h2>
+    <p>A curated set of interfaces, apps, and experiments built with care and craft.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-brand-react"></i></div>
+        <h3>VectorGPT</h3>
+        <p>Full-stack ChatGPT clone with voice transcription and JWT auth.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-world"></i></div>
+        <h3>WanderLust</h3>
+        <p>Airbnb-style travel app with Cloudinary and Leaflet maps.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-trophy"></i></div>
+        <h3>Quiz Game</h3>
+        <p>Multi-page interactive quiz with localStorage state passing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <span class="badge">About</span>
+    <h2>Who I am</h2>
+    <p>MERN Stack Developer and AI Enthusiast studying Computer Science at VIT Chennai. Passionate about building portfolio-worthy products that solve real problems with clean, maintainable code.</p>
+  </section>
+
+  <section id="contact">
+    <span class="badge">Contact</span>
+    <h2>Let's build something</h2>
+    <p>Currently available for freelance projects and internships. Reach out on LinkedIn or drop an email — happy to connect and collaborate.</p>
+  </section>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    const scrollBar = document.getElementById('scrollBar');
+    const links = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = (scrollTop / maxScroll * 100) + '%';
+      nav.classList.toggle('scrolled', scrollTop > 40);
+
+      let current = 'home';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 80) current = sec.id;
+      });
+      links.forEach(a => a.classList.toggle('active', a.dataset.section === current));
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.getElementById(link.dataset.section)
+          .scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
