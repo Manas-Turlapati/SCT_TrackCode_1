@@ -15,8 +15,6 @@
       background: #fff;
       color: #2c2c2a;
     }
-
-    /* ── SCROLL PROGRESS BAR ── */
     .scroll-bar {
       position: fixed;
       top: 0;
@@ -29,7 +27,6 @@
       transition: width 0.05s linear;
     }
 
-    /* ── NAVBAR ── */
     nav {
       position: fixed;
       top: 0;
@@ -81,7 +78,6 @@
       letter-spacing: 0.01em;
     }
 
-    /* animated underline */
     .nav-links a::after {
       content: '';
       position: absolute;
@@ -110,7 +106,6 @@
       color: #2c2c2a;
       font-weight: 500;
     }
-
     .nav-cta {
       font-family: 'DM Sans', sans-serif;
       font-size: 13px;
@@ -132,8 +127,6 @@
     }
 
     .nav-cta:active { transform: translateY(0); }
-
-    /* ── SECTIONS ── */
     section {
       min-height: 100vh;
       padding: 120px 2.5rem 3rem;
@@ -180,12 +173,10 @@
       font-size: 14px;
       animation: bounce 1.5s infinite;
     }
-
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(5px); }
     }
-
     .badge {
       display: inline-block;
       font-size: 11px;
@@ -214,8 +205,6 @@
       color: #888780;
       max-width: 520px;
     }
-
-    /* ── WORK CARDS ── */
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -241,14 +230,12 @@
       color: #D85A30;
       margin-bottom: 10px;
     }
-
     .card h3 {
       font-size: 14px;
       font-weight: 500;
       margin-bottom: 6px;
       color: #2c2c2a;
     }
-
     .card p {
       font-size: 13px;
       color: #888780;
@@ -261,7 +248,6 @@
   </style>
 </head>
 <body>
-
   <div class="scroll-bar" id="scrollBar"></div>
 
   <nav id="mainNav">
@@ -291,7 +277,7 @@
     <div class="cards">
       <div class="card">
         <div class="card-icon"><i class="ti ti-brand-react"></i></div>
-        <h3>VectorGPT</h3>
+        <h3>VictorGPT</h3>
         <p>Full-stack ChatGPT clone with voice transcription and JWT auth.</p>
       </div>
       <div class="card">
@@ -324,7 +310,6 @@
     const scrollBar = document.getElementById('scrollBar');
     const links = document.querySelectorAll('.nav-links a');
     const sections = document.querySelectorAll('section[id]');
-
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -346,6 +331,5 @@
       });
     });
   </script>
-
 </body>
 </html>
